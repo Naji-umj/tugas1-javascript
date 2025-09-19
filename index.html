@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Tugas 1 - Javascript (Luas Bangun Datar)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body{
+      font-family: system-ui, Arial, sans-serif;
+      max-width:720px;
+      margin:24px auto;
+      padding:16px;
+      background:#f7f7f7;
+      color:#111;
+    }
+    h1{margin-top:0}
+    .box{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;margin:12px 0}
+    label{display:block;margin:6px 0 2px}
+    input[type="number"]{width:120px;padding:6px;margin-right:8px}
+    button{padding:8px 12px;margin-top:8px}
+    pre{background:#fafafa;padding:12px;border-radius:8px;border:1px solid #eee}
+    .meta{font-size:13px;color:#555}
+  </style>
+</head>
+<body>
+  <h1>Tugas 1 – Javascript</h1>
+
+  <div class="box">
+    <p><strong>Soal:</strong> Hitung luas persegi, persegi panjang, dan segitiga menggunakan variabel dan operator.</p>
+    <p class="meta"><strong>Nama:</strong> Naji Salem Ali (NIM: 23040700107)</p>
+    <p class="meta">Catatan: file ini dibuat dan dipahami oleh saya sendiri.</p>
+  </div>
+
+  <div class="box">
+    <h3>Masukkan nilai (bebas)</h3>
+
+    <div>
+      <strong>Persegi</strong>
+      <label for="sisi">Sisi:</label>
+      <input id="sisi" type="number" value="5" min="0" />
+    </div>
+
+    <div style="margin-top:8px">
+      <strong>Persegi Panjang</strong>
+      <label>Panjang (p) dan Lebar (l):</label>
+      <input id="panjang" type="number" value="8" min="0" />
+      <input id="lebar" type="number" value="3" min="0" />
+    </div>
+
+    <div style="margin-top:8px">
+      <strong>Segitiga</strong>
+      <label>Alas (a) dan Tinggi (t):</label>
+      <input id="alas" type="number" value="10" min="0" />
+      <input id="tinggi" type="number" value="4" min="0" />
+    </div>
+
+    <div>
+      <button id="hitungBtn">Hitung Luas</button>
+    </div>
+  </div>
+
+  <div id="hasil" class="box" aria-live="polite">
+    <!-- Hasil akan muncul di sini -->
+  </div>
+
+  <script>
+    /**
+     * Fungsi menghitung luas persegi.
+     * @param {number} sisi - panjang sisi persegi
+     * @returns {number} luas persegi
+     */
+    function luasPersegi(sisi) {
+      return sisi * sisi;
+    }
+
+    /**
+     * Fungsi menghitung luas persegi panjang.
+     * @param {number} p - panjang
+     * @param {number} l - lebar
+     * @returns {number} luas persegi panjang
+     */
+    function luasPersegiPanjang(p, l) {
+      return p * l;
+    }
+
+    /**
+     * Fungsi menghitung luas segitiga.
+     * @param {number} a - alas
+     * @param {number} t - tinggi
+     * @returns {number} luas segitiga
+     */
+    function luasSegitiga(a, t) {
+      return 0.5 * a * t;
+    }
+
+    // Event ketika tombol diklik
+    document.getElementById('hitungBtn').addEventListener('click', function() {
+      // ambil nilai dari input (ubah ke number)
+      const sisi = Number(document.getElementById('sisi').value);
+      const panjang = Number(document.getElementById('panjang').value);
+      const lebar = Number(document.getElementById('lebar').value);
+      const alas = Number(document.getElementById('alas').value);
+      const tinggi = Number(document.getElementById('tinggi').value);
+
+      // validasi sederhana
+      if (sisi < 0 || panjang < 0 || lebar < 0 || alas < 0 || tinggi < 0) {
+        document.getElementById('hasil').innerHTML = '<p style="color:red">Masukkan nilai ≥ 0</p>';
+        return;
+      }
+
+      // hitung menggunakan fungsi
+      const lp  = luasPersegi(sisi);
+      const lpp = luasPersegiPanjang(panjang, lebar);
+      const ls  = luasSegitiga(alas, tinggi);
+
+      // tampilkan hasil
+      document.getElementById('hasil').innerHTML = `
+        <h2>Hasil Perhitungan</h2>
+        <pre>
+Persegi (sisi = ${sisi})                      => Luas = ${lp}
+Persegi Panjang (p = ${panjang}, l = ${lebar}) => Luas = ${lpp}
+Segitiga (alas = ${alas}, tinggi = ${tinggi})   => Luas = ${ls}
+        </pre>
+        <p class="meta">Keterangan: setiap fungsi diberi komentar penjelasan sesuai ketentuan tugas.</p>
+      `;
+    });
+
+    // Jalankan sekali supaya hasil default muncul
+    document.getElementById('hitungBtn').click();
+  </script>
+</body>
+</html>
